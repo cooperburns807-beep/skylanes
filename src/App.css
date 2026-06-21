@@ -1,0 +1,336 @@
+/* SkyLanes UI — Based on UI/UX Specification v1.0 */
+
+:root {
+  --bg-primary: #0D1117;
+  --bg-card: #161B22;
+  --bg-card-hover: #1C2333;
+  --border: #21262D;
+  --text-primary: #F0F6FC;
+  --text-secondary: #8B949E;
+  --accent: #58A6FF;
+  --accent-hover: #79C0FF;
+  --green: #2EA043;
+  --teal: #00D2D3;
+  --amber: #D29922;
+  --red: #F85149;
+  --radius: 6px;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  padding: 1.5rem 0 0.75rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  margin-top: 0.15rem;
+}
+
+/* Status Bar */
+.status-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.status-item {
+  flex: 1;
+  min-width: 100px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.status-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.status-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-value.accent { color: var(--accent); }
+.status-value.green { color: var(--green); }
+
+/* Dashboard */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+/* Fleet List */
+.fleet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.aircraft-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.7rem;
+  transition: all 0.2s;
+}
+
+.aircraft-card:hover { background: var(--bg-card-hover); }
+.aircraft-card.status-in-flight { border-left: 3px solid var(--accent); }
+.aircraft-card.status-maintenance { border-left: 3px solid var(--amber); }
+.aircraft-card.status-idle { border-left: 3px solid var(--text-secondary); }
+.aircraft-card.status-boarding { border-left: 3px solid var(--teal); }
+
+.ac-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+
+.ac-reg {
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.badge {
+  font-size: 0.6rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.badge.in-flight { background: rgba(88,166,255,0.15); color: var(--accent); }
+.badge.idle { background: rgba(139,148,158,0.15); color: var(--text-secondary); }
+.badge.maintenance { background: rgba(210,153,34,0.15); color: var(--amber); }
+.badge.boarding { background: rgba(0,210,211,0.15); color: var(--teal); }
+
+.ac-details {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  gap: 0.75rem;
+}
+
+.ac-meta {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* Finance */
+.finance-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.fin-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.fin-row.total {
+  border-top: 1px solid var(--border);
+  padding-top: 0.35rem;
+  margin-top: 0.35rem;
+  font-weight: 700;
+}
+
+.fin-row .green { color: var(--green); }
+.fin-row .red { color: var(--red); }
+
+/* Airports */
+.airport-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.airport-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.airport-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 40px;
+}
+
+.airport-name {
+  flex: 1;
+  color: var(--text-secondary);
+}
+
+.airport-slots {
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+
+.airport-locked {
+  padding-top: 0.3rem;
+  font-size: 0.75rem;
+}
+
+/* Controls */
+.controls-section { margin-bottom: 0.75rem; }
+
+.controls-card { text-align: center; }
+
+.controls-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.speed-group {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.speed-label {
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  margin-right: 0.2rem;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.btn-success { border-color: var(--green); color: var(--green); }
+.btn-warning { border-color: var(--amber); color: var(--amber); }
+.btn-action { border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn-speed { min-width: 40px; padding: 0.4rem 0.3rem; font-size: 0.7rem; }
+.btn-speed.active { background: var(--accent); color: #0D1117; border-color: var(--accent); }
+
+.status-indicator-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  transition: background 0.3s;
+}
+
+.indicator.running { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.indicator.paused { background: var(--amber); }
+
+/* Utilities */
+.dim { color: var(--text-secondary); }
+.red { color: var(--red); }
+.green { color: var(--green); }
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  padding-top: 1rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .app { padding: 0.5rem; }
+  .status-bar { flex-direction: row; gap: 0.3rem; }
+  .status-item { min-width: 70px; padding: 0.4rem 0.5rem; }
+  .status-value { font-size: 0.8rem; }
+  .controls-row { gap: 0.3rem; }
+  .app-header h1 { font-size: 1.4rem; }
+  .btn { padding: 0.4rem 0.7rem; font-size: 0.7rem; }
+}

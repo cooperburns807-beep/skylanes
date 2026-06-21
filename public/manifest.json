@@ -1,0 +1,16 @@
+{
+  "name": "SkyLanes",
+  "short_name": "SkyLanes",
+  "description": "Premium Airline Management Simulation",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D1117",
+  "theme_color": "#58A6FF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
